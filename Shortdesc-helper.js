@@ -161,7 +161,7 @@ window.sdh.main = function () {
 	 *
 	 * @type {RegExp}
 	 */
-	var PATTERN = /\{\{\s*[Ss]hort description\s*\|(.*?)\}\}/;
+	var PATTERN = /\{\{\s*[Ss]hort[ _]description\s*\|(.*?)\}\}/;
 
 	/**
 	 * List of Wikidata descriptions that are not useful enough to be directly imported.
