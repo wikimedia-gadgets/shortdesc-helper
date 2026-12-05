@@ -28,10 +28,6 @@ window.sdh = window.sdh || {};
  * window.sdh.messages can be used to override these messages (for e.g translations).
  */
 window.sdh.initMessages = function () {
-	var userLang = ( mw.config.get( 'wgUserLanguage' ) ||
-		mw.config.get( 'wgContentLanguage' ) ||
-		'en' ).replace( /-.*/, '' );
-
 	/* These messages are used on all wikis and so need translation. */
 	var messages = {
 		/** Uncomment the following to change messages used in settings dialog */
@@ -102,60 +98,6 @@ window.sdh.initMessages = function () {
 	};
 
 	/**
-	 * Bengali UI strings (bnwiki and bn user language).
-	 */
-	var bnMessages = {
-		'sdh-settingsDialog-title': 'সংক্ষিপ্ত বিবরণ সহায়কের সেটিংস',
-		'sdh-header-general': 'সাধারণ',
-		'sdh-header-appearance': 'চেহারা',
-		'sdh-AddToRedirect-label': 'পুনর্নির্দেশে সংক্ষিপ্ত বিবরণ যোগের অনুমতি দিন',
-		'sdh-AddToRedirect-help': 'চেক করা থাকলে পুনর্নির্দেশে বিবরণ যোগের বোতাম দেখা যাবে। (ডিফল্ট বন্ধ)',
-		'sdh-InputWidth-label': 'সম্পাদনা ইনপুটের প্রস্থ (অক্ষর; ডিফল্ট ৪০)',
-		'sdh-FontSize-label': 'ফন্টের আকার, শতাংশে (ডিফল্ট ১০০%)',
-		'sdh-missing-description': '<a href="/wiki/Wikipedia:Short description">$1 বিবরণ</a> পাওয়া যায়নি',
-		'sdh-article-label': 'নিবন্ধের',
-		'sdh-redirect-label': 'পুনর্নির্দেশের',
-		'sdh-add-label': 'যোগ',
-		'sdh-add-title': 'সংক্ষিপ্ত বিবরণ যোগ করুন',
-		'sdh-edit-label': 'সম্পাদনা',
-		'sdh-edit-title': 'সংক্ষিপ্ত বিবরণ সম্পাদনা করুন',
-		'sdh-description-placeholder': 'সংক্ষিপ্ত বিবরণ',
-		'sdh-summary-placeholder': 'কাস্টম সম্পাদনা সারাংশ',
-		'sdh-save-label': 'সংরক্ষণ',
-		'sdh-save-title': 'বিবরণ সংরক্ষণ করুন',
-		'sdh-cancel-label': 'বাতিল',
-		'sdh-cancel-title': 'সম্পাদনা বাতিল',
-		'sdh-summary-label': 'সারাংশ',
-		'sdh-summary-title': 'সম্পাদনা সারাংশ দেখান',
-		'sdh-settings-title': 'সেটিংস',
-		'sdh-wd-summary': '([[w:en:Wikipedia:Shortdesc helper|Shortdesc helper]])',
-		'sdh-wd-edit-failed': 'উইকিউপাত্তে বিবরণ সংরক্ষণ করা যায়নি।',
-		'sdh-wd-edit-failed-prefix': '\n\nউইকিউপাত্ত থেকে প্রাপ্ত তথ্য:\n\n',
-		'sdh-error-permission': 'এই সম্পাদনা সম্পন্ন করার অনুমতি আপনার নেই বলে মনে হচ্ছে।',
-		'sdh-error-blocked': 'আপনার অ্যাকাউন্ট বা আইপি সম্পাদনা থেকে অবরুদ্ধ।',
-		'sdh-error-protected': 'এই পাতা বা আইটেম সুরক্ষিত, তাই বিবরণ সংরক্ষণ করা যায়নি।',
-		'sdh-error-abusefilter': 'একটি অপব্যবহার ফিল্টার এই সম্পাদনা আটকে দিয়েছে।',
-		'sdh-error-ratelimited': 'আপনি খুব দ্রুত সম্পাদনা করছেন। কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন।',
-		'sdh-error-temporary': 'সেবা সাময়িকভাবে অনুপলব্ধ (রিড-অনলি, ল্যাগ বা সময়োত্তীর্ণ)। আবার চেষ্টা করুন।',
-		'sdh-error-badtoken': 'আপনার সম্পাদনা টোকেনের মেয়াদ শেষ। আবার সংরক্ষণ করুন।',
-		'sdh-error-captcha': 'প্রায় হয়ে গেছে — আবার সংরক্ষণে ক্লিক করুন।',
-		'sdh-error-captcha-fail': 'নিরাপত্তা যাচাই ব্যর্থ। আবার সংরক্ষণে ক্লিক করুন।',
-		'sdh-captcha-status-checking': 'নিরাপত্তা যাচাই শেষ করা হচ্ছে…',
-		'sdh-captcha-status-click-save': 'প্রায় হয়ে গেছে — আবার সংরক্ষণে ক্লিক করুন।',
-		'sdh-captcha-status-solve': 'নিচের যাচাই শেষ করে সংরক্ষণে ক্লিক করুন।',
-		'sdh-error-network': 'সংরক্ষণের সময় নেটওয়ার্ক ত্রুটি হয়েছে। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।',
-		'sdh-error-failed-save': 'উইকিউপাত্তে বিবরণ সংরক্ষণ করা যায়নি।',
-		'sdh-error-invalid-entity': 'এই পাতার কোনো বৈধ উইকিউপাত্ত আইটেম আইডি নেই, তাই বিবরণ সংরক্ষণ করা যায়নি।',
-		'sdh-error-unknown-detail': '\n\nবিস্তারিত: $1',
-		'sdh-partial-local-ok-wd-fail': 'স্থানীয় সংক্ষিপ্ত বিবরণ সংরক্ষিত হয়েছে, কিন্তু উইকিউপাত্ত হালনাগাদ ব্যর্থ: $1',
-		'sdh-partial-wd-ok-local-fail': 'উইকিউপাত্ত হালনাগাদ হয়েছে, কিন্তু স্থানীয় বিবরণ সংরক্ষণ ব্যর্থ: $1',
-		'sdh-permission-cannot-edit-hint': 'এই উইকিতে এপিআই দিয়ে বিবরণ সংরক্ষণের অনুমতি আপনার নাও থাকতে পারে।',
-		'sdh-save-success': 'বিবরণ সংরক্ষিত হয়েছে।',
-		'sdh-edit-failed': 'সংক্ষিপ্ত বিবরণ যোগ বা সম্পাদনা সংরক্ষণ ব্যর্থ হয়েছে।',
-		'sdh-edit-failed-no-template': 'সম্পাদনা ব্যর্থ—পাতার উইকিপাঠ্যে কোনো সংক্ষিপ্ত বিবরণ টেমপ্লেট পাওয়া যায়নি। সম্ভবত সম্পাদনা দ্বন্দ্ব।'
-	};
-
-	/**
 	 * These messages don't need translation as they are only used on enwiki
 	 * because enwiki has the {{SHORTDESC:}} magic word.
 	 */
@@ -214,9 +156,7 @@ window.sdh.initMessages = function () {
 	 */
 	mw.messages.set( messages );
 	mw.messages.set( enwikiMessages );
-	if ( userLang === 'bn' ) {
-		mw.messages.set( bnMessages );
-	}
+	// Translations: set window.sdh.messages before init (see docs / follow-up i18n PRs)
 	mw.messages.set( window.sdh.messages || {} );
 };
 
