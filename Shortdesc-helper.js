@@ -191,8 +191,7 @@ window.sdh.main = function () {
 	 *
 	 * @type {RegExp}
 	 */
-	// Also allow Short_description (underscore) — see PR #21 / enwiki talk
-	var PATTERN = /\{\{\s*[Ss]hort[ _]description\s*\|(.*?)\}\}/;
+	var PATTERN = /\{\{\s*[Ss]hort description\s*\|(.*?)\}\}/;
 
 	/**
 	 * List of Wikidata descriptions that are not useful enough to be directly imported.
@@ -300,29 +299,17 @@ window.sdh.main = function () {
 	 */
 	var callPromiseText = ( function () {
 		var $elements;
-		var $output;
-		var $heading;
-		var $parents;
-		var $chunk;
 		if ( onlyEditWikidata ) {
 			return;
 		}
 
 		/**
-		 * Find whether the short description is in the first section (issue #23):
-		 * support legacy h2, Vector .mw-heading, and Parsoid <section> wrappers.
+		 * Find whether the short description is in the first section, to determine
+		 * if we need to download the wikitext of the entire page.
+		 * Do this by searching elements above the first heading for ".shortdescription"
 		 */
-		// eslint-disable-next-line no-jquery/no-global-selector
-		$output = $( '.mw-parser-output' ).first();
-		$heading = $output.find( 'h2, .mw-heading' ).first();
-		if ( !$heading.length ) {
-			$elements = $();
-		} else {
-			$parents = $heading.parentsUntil( $output );
-			// Farthest ancestor under .mw-parser-output (e.g. section / .mw-heading)
-			$chunk = $parents.length ? $parents.last() : $heading;
-			$elements = $chunk.prevAll();
-		}
+		// eslint-disable-next-line no-jquery/no-global-selector, no-jquery/variable-pattern
+		$elements = $( '.mw-parser-output > h2' ).first().prevAll();
 		/**
 		 * Need to check sibling elements with filter and their children
 		 * with find to find short description. If length > 0 then found
@@ -1534,8 +1521,6 @@ window.sdh.main = function () {
 		 * @param {string} summary Custom edit summary.
 		 */
 		var editWikidataDescription = function ( newDescription, summary ) {
-			// Same cleanup as local edits (NBSP from copy/paste)
-			newDescription = String( newDescription || '' ).replace( /\u00A0/g, ' ' );
 			setWikidataDescription( newDescription, summary ).then(
 				function () {
 					// Wikidata-only: refresh the strip in place — no full-page reload
@@ -1731,9 +1716,6 @@ window.sdh.main = function () {
 
 			// Replace hyphens in dates with en dashes
 			newDescription = newDescription.replace( DATEPATTERN, DATEREPLACEMENT );
-
-			// Replace non-breaking spaces from copy/paste (PR #19 / issue #17)
-			newDescription = newDescription.replace( /\u00A0/g, ' ' );
 
 			descriptionForWikidata = newDescription;
 
