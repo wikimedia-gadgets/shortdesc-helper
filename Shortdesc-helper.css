@@ -6,7 +6,7 @@
  * |_____________________________________________________________________________|
  *
  */
-/* v3.5.3 */
+/* v3.6.0 */
 
 /* Stylings for missing description and links to wikidata */
 .sdh-missing-description {
@@ -107,4 +107,34 @@
 .sdh-very-long {
 	color: #e00000;
 	font-weight: bold;
+}
+
+/* CAPTCHA + save hints */
+.sdh-captcha-host {
+	margin-top: 0.5em;
+	max-width: 100%;
+}
+
+.sdh-captcha-hidden {
+	display: none;
+}
+
+.sdh-edit-hints {
+	margin-top: 0.35em;
+	font-size: 92%;
+	color: #54595d;
+}
+
+.sdh-edit-hints p {
+	margin: 0.25em 0;
+}
+
+.sdh-permission-hint {
+	color: #b32424;
+}
+
+.sdh-captcha-status {
+	margin: 0.35em 0 0.5em;
+	font-size: 92%;
+	color: #54595d;
 }
