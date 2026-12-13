@@ -1,7 +1,7 @@
 /* This is its own file/gadget because a CSS-only gadget like this is page blocking, but CSS in a JavaScript gadget is loaded later. Doing it this way avoids a flash of unstyled content where the short description jumps around. */
 
 /* Fix content jump */
-.skin-vector.ns-0 #contentSub::after {
+.skin-vector.ns-0 #mw-content-subtitle::after {
 	content: '\200B';
 }
 
@@ -10,10 +10,10 @@
 }
 
 /* Fix layout for deleted mainspace pages */
-.skin-vector.ns-0 #contentSub2 {
+.skin-vector.ns-0:not(.skin-vector-2022) #contentSub2 {
 	margin-top: -1.2em;
 }
 
-.skin-vector.ns-0 .mw-warning-with-logexcerpt.mw-content-ltr {
+.skin-vector.ns-0 .mw-warning-with-logexcerpt {
 	margin-bottom: 1.2em;
 }
