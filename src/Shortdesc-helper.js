@@ -678,7 +678,8 @@ window.sdh.main = function () {
 								padded: true,
 								autoClose: true,
 								width: 300,
-								position: 'after'
+								position: 'below',
+								autoFlip: true
 							} );
 							$clickies.append( infoPopup.$element );
 							infoPopup.toggle( true );

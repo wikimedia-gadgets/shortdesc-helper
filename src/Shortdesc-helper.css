@@ -37,6 +37,14 @@ html.skin-theme-clientpref-night .sdh-wikidata-description a {
 	cursor: pointer;
 }
 
+.skin-minerva .sdh-clicky:not( .sdh-wikidata-description ) a {
+	color: var( --color-progressive, #36c );
+}
+
+.skin-minerva #sdh {
+	margin-bottom: 0.5em;
+}
+
 .sdh-clicky-disabled a {
 	pointer-events: none;
 }
@@ -84,6 +92,11 @@ html.skin-theme-clientpref-night .sdh-wikidata-description a {
 
 #sdh-descriptionbox {
 	margin-right: 0;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+#sdh-summarybox {
 	max-width: 100%;
 	box-sizing: border-box;
 }
