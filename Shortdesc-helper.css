@@ -6,15 +6,23 @@
  * |_____________________________________________________________________________|
  *
  */
-/* v3.5.3 */
-
 /* Stylings for missing description and links to wikidata */
 .sdh-missing-description {
-	color: DarkRed; /* Using DarkRed rather than previous Red to meet WCAG AA */
+	color: var( --color-error, #bf3c2c );
 }
 
 .sdh-wikidata-description a {
 	color: MediumVioletRed; /* Using MediumVioletRed rather than previous HotPink to meet WCAG AA */
+}
+
+html.skin-theme-clientpref-night .sdh-wikidata-description a {
+	color: #f48fb1;
+}
+
+@media ( prefers-color-scheme: dark ) {
+	html.skin-theme-clientpref-os .sdh-wikidata-description a {
+		color: #f48fb1;
+	}
 }
 
 .sdh-ve-hidden {
@@ -62,11 +70,14 @@
 /* Make things flex to allow description input box size to be set exactly, and everything else to look good. */
 #sdh .oo-ui-fieldLayout-field {
 	display: flex;
+	flex-wrap: wrap;
+	row-gap: 4px;
 	align-items: center;
 }
 
 #sdh-descriptionbox {
 	margin-right: 0;
+	max-width: 100%;
 }
 
 /* Styling for processing animation */
@@ -101,10 +112,10 @@
 
 /* Styling for character counter based on length */
 .sdh-too-long {
-	color: #d43900;
+	color: var( --color-warning, #886425 );
 }
 
 .sdh-very-long {
-	color: #e00000;
+	color: var( --color-error, #bf3c2c );
 	font-weight: bold;
 }
