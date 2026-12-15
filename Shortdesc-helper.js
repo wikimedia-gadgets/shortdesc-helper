@@ -275,7 +275,7 @@ window.sdh.main = function () {
 	 */
 	var onlyEditWikidata = ( typeof window.sdh.onlyEditWikidata === 'boolean' ) ?
 		window.sdh.onlyEditWikidata :
-		( DBName !== 'enwiki' );
+		( DBName !== 'enwiki' && DBName !== 'testwiki' );
 
 	/**
 	 * Check if the user can edit the page,

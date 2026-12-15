@@ -14,14 +14,11 @@ Gadget on the English Wikipedia (and usable on other Wikimedia wikis via Wikidat
 
 2. On `test.wikipedia.org`, disable the on-wiki **Shortdesc helper** gadget in Preferences, and add the following **once** to your `Special:MyPage/common.js`:
    ```js
-   // Set false to test enwiki local {{Short description}} mode on testwiki,
-   // or true to test Wikidata-only mode (used by non-enwiki wikis).
-   window.sdh = { onlyEditWikidata: false };
-   mw.loader.using( [ 'mediawiki.api', 'user.options', 'mediawiki.util' ] ).then( function () {
-   	mw.loader.getScript( 'https://en.wikipedia.org/w/index.php?title=MediaWiki:Gadget-libSettings.js&action=raw&ctype=text/javascript' ).then( function () {
-   		mw.loader.load( 'http://localhost:5500/Shortdesc-helper.css', 'text/css' );
-   		mw.loader.load( 'http://localhost:5500/Shortdesc-helper.js' );
-   	} );
+   // Optional: uncomment to test Wikidata-only mode (used by non-enwiki wikis) on testwiki
+   // window.sdh = { onlyEditWikidata: true };
+   mw.loader.using( [ 'mediawiki.api', 'user.options', 'mediawiki.util', 'ext.gadget.libSettings' ] ).then( function () {
+   	mw.loader.load( 'http://localhost:5500/Shortdesc-helper.css', 'text/css' );
+   	mw.loader.load( 'http://localhost:5500/Shortdesc-helper.js' );
    } );
    ```
 

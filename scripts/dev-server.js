@@ -59,12 +59,10 @@ server.listen( PORT, '127.0.0.1', () => {
 	console.log( `Shortdesc helper dev server listening at http://localhost:${ PORT }` );
 	console.log( '\nAdd this once to your test.wikipedia.org Special:MyPage/common.js (with the on-wiki gadget disabled):' );
 	console.log( '----------------------------------------------------------------------' );
-	console.log( 'window.sdh = { onlyEditWikidata: false }; // set true to test Wikidata-only mode' );
-	console.log( "mw.loader.using( [ 'mediawiki.api', 'user.options', 'mediawiki.util' ] ).then( function () {" );
-	console.log( "\tmw.loader.getScript( 'https://en.wikipedia.org/w/index.php?title=MediaWiki:Gadget-libSettings.js&action=raw&ctype=text/javascript' ).then( function () {" );
-	console.log( `\t\tmw.loader.load( 'http://localhost:${ PORT }/Shortdesc-helper.css', 'text/css' );` );
-	console.log( `\t\tmw.loader.load( 'http://localhost:${ PORT }/Shortdesc-helper.js' );` );
-	console.log( '\t} );' );
+	console.log( '// Optional: window.sdh = { onlyEditWikidata: true }; // to test Wikidata-only mode on testwiki' );
+	console.log( "mw.loader.using( [ 'mediawiki.api', 'user.options', 'mediawiki.util', 'ext.gadget.libSettings' ] ).then( function () {" );
+	console.log( `\tmw.loader.load( 'http://localhost:${ PORT }/Shortdesc-helper.css', 'text/css' );` );
+	console.log( `\tmw.loader.load( 'http://localhost:${ PORT }/Shortdesc-helper.js' );` );
 	console.log( '} );' );
 	console.log( '----------------------------------------------------------------------' );
 } );
