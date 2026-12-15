@@ -8,7 +8,7 @@
  *
  */
 /**
- * Shortdesc helper: v3.5.3
+ * Shortdesc helper
  * Documentation at en.wikipedia.org/wiki/Wikipedia:Shortdesc_helper
  * The documentation includes instructions for using this gadget on other wikis.
  * Shows short descriptions, and allows importing wikidata descriptions, adding descriptions,
@@ -130,30 +130,11 @@ window.sdh.initMessages = function () {
 	mw.messages.set( window.sdh.messages );
 };
 
-window.sdh.main = function () {
-	/**
-	 * What section the short description is in, to be determined later
-	 * by searching the DOM. Used so that if the short description is in the lead
-	 * only the wikitext of section 0 needs to be downloaded.
-	 *
-	 * @type {number}
-	 */
-	var section;
-
-	// Consts
-	/**
-	 * Selector to find the short description in the DOM.
-	 *
-	 * @type {string}
-	 */
+/**
+ * Pure utility functions exposed on window.sdh.utils for unit testing.
+ */
+window.sdh.utils = ( function () {
 	var SDELEMENT = '.shortdescription';
-
-	/**
-	 * Selector to find disambiguation template.
-	 *
-	 * @type {string}
-	 */
-	var DISAMBIGELEMENT = '#disambigbox';
 
 	/**
 	 * Search pattern for finding short description in wikitext.
@@ -161,16 +142,7 @@ window.sdh.main = function () {
 	 *
 	 * @type {RegExp}
 	 */
-	var PATTERN = /\{\{\s*[Ss]hort description\s*\|(.*?)\}\}/;
-
-	/**
-	 * List of Wikidata descriptions that are not useful enough to be directly imported.
-	 *
-	 * @type {Array}
-	 */
-	var USELESS_DESCRIPTIONS = [
-		'Wikimedia project page'
-	];
+	var PATTERN = /\{\{\s*[Ss]hort[ _]+description\s*\|(.*?)\}\}/;
 
 	/**
 	 * Pattern for date spans, to replace hyphen with en dash.
@@ -185,6 +157,101 @@ window.sdh.main = function () {
 	 * @type {string}
 	 */
 	var DATEREPLACEMENT = '$1–$2';
+
+	/**
+	 * Normalize a user-entered short description before saving:
+	 * - Convert hyphens in date ranges to en dashes
+	 * - Replace non-breaking / thin / hair spaces with regular spaces
+	 * - Strip zero-width space and BOM (preserving ZWNJ/ZWJ for scripts that need them)
+	 *
+	 * @param {string} description
+	 * @return {string}
+	 */
+	var sanitizeDescription = function ( description ) {
+		return description
+			.replace( DATEPATTERN, DATEREPLACEMENT )
+			.replace( /[\u00A0\u2009\u200A\u202F]/g, ' ' )
+			.replace( /[\u200B\uFEFF]/g, '' )
+			.trim();
+	};
+
+	/**
+	 * Replace the existing short description template in wikitext safely,
+	 * avoiding special String.prototype.replace substitution patterns such as $1 or $&.
+	 *
+	 * @param {string} wikitext
+	 * @param {string} replacement
+	 * @return {string}
+	 */
+	var replaceShortdescInWikitext = function ( wikitext, replacement ) {
+		return wikitext.replace( PATTERN, function () {
+			return replacement;
+		} );
+	};
+
+	/**
+	 * Determine whether the rendered short description element is in section 0 (the lead).
+	 * Supports both Parsoid (<section data-mw-section-id="0">) and the legacy parser
+	 * (div.mw-heading2 / h2).
+	 *
+	 * @param {jQuery} $parserOutput
+	 * @return {boolean}
+	 */
+	var isShortdescInLead = function ( $parserOutput ) {
+		var $leadSection, $firstHeading, $elements;
+		if ( !$parserOutput || $parserOutput.length === 0 ) {
+			return false;
+		}
+		// Parsoid wraps each section in <section data-mw-section-id="N">
+		$leadSection = $parserOutput.children( 'section[data-mw-section-id="0"]' );
+		if ( $leadSection.length > 0 ) {
+			return $leadSection.find( SDELEMENT ).length > 0;
+		}
+		// Legacy parser: headings are wrapped in .mw-heading2 (or bare h2 on older skins/parsers)
+		$firstHeading = $parserOutput.children( '.mw-heading2, h2' ).first();
+		$elements = $firstHeading.length > 0 ? $firstHeading.prevAll() : $parserOutput.children();
+		return $elements.filter( SDELEMENT ).add( $elements.find( SDELEMENT ) ).length > 0;
+	};
+
+	return {
+		SDELEMENT: SDELEMENT,
+		PATTERN: PATTERN,
+		DATEPATTERN: DATEPATTERN,
+		DATEREPLACEMENT: DATEREPLACEMENT,
+		sanitizeDescription: sanitizeDescription,
+		replaceShortdescInWikitext: replaceShortdescInWikitext,
+		isShortdescInLead: isShortdescInLead
+	};
+}() );
+
+window.sdh.main = function () {
+	/**
+	 * What section the short description is in, to be determined later
+	 * by searching the DOM. Used so that if the short description is in the lead
+	 * only the wikitext of section 0 needs to be downloaded.
+	 *
+	 * @type {number}
+	 */
+	var section;
+
+	// Consts
+	var PATTERN = window.sdh.utils.PATTERN;
+
+	/**
+	 * Selector to find disambiguation template.
+	 *
+	 * @type {string}
+	 */
+	var DISAMBIGELEMENT = '#disambigbox';
+
+	/**
+	 * List of Wikidata descriptions that are not useful enough to be directly imported.
+	 *
+	 * @type {Array}
+	 */
+	var USELESS_DESCRIPTIONS = [
+		'Wikimedia project page'
+	];
 
 	// Config variables
 	var title = mw.config.get( 'wgPageName' );
@@ -205,7 +272,9 @@ window.sdh.main = function () {
 	 *
 	 * @type {boolean}
 	 */
-	var onlyEditWikidata = ( DBName !== 'enwiki' );
+	var onlyEditWikidata = ( typeof window.sdh.onlyEditWikidata === 'boolean' ) ?
+		window.sdh.onlyEditWikidata :
+		( DBName !== 'enwiki' );
 
 	/**
 	 * Check if the user can edit the page,
@@ -257,7 +326,7 @@ window.sdh.main = function () {
 	 * @type {Promise}
 	 */
 	var callPromiseText = ( function () {
-		var elements;
+		var $parserOutput;
 		if ( onlyEditWikidata ) {
 			return;
 		}
@@ -265,16 +334,14 @@ window.sdh.main = function () {
 		/**
 		 * Find whether the short description is in the first section, to determine
 		 * if we need to download the wikitext of the entire page.
-		 * Do this by searching elements above the first heading for ".shortdescription"
 		 */
-		// eslint-disable-next-line no-jquery/no-global-selector, no-jquery/variable-pattern
-		elements = $( '.mw-parser-output > h2' ).first().prevAll();
-		/**
-		 * Need to check sibling elements with filter and their children
-		 * with find to find short description. If length > 0 then found
-		 * short description before the first heading, so get wikitext of section 0.
-		 */
-		if ( elements.filter( SDELEMENT ).add( elements.find( SDELEMENT ) ).length > 0 ) {
+		// eslint-disable-next-line no-jquery/no-global-selector
+		$parserOutput = $( '#mw-content-text .mw-parser-output' ).first();
+		if ( $parserOutput.length === 0 ) {
+			// eslint-disable-next-line no-jquery/no-global-selector
+			$parserOutput = $( '.mw-parser-output' ).first();
+		}
+		if ( window.sdh.utils.isShortdescInLead( $parserOutput ) ) {
 			section = 0;
 		}
 
@@ -449,6 +516,13 @@ window.sdh.main = function () {
 		var descriptionInput;
 
 		/**
+		 * Callback to re-enable editing controls if a save fails.
+		 *
+		 * @type {Function|null}
+		 */
+		var resetInput = null;
+
+		/**
 		 * These three variables are defined by the button being clicked
 		 */
 
@@ -559,7 +633,7 @@ window.sdh.main = function () {
 					.text( mw.msg( msgName + '-label' ) )
 					.on( 'click', func )
 					.on( 'keydown', function ( e ) {
-						if ( [ 13, 32 ].indexOf( event.which ) !== -1 ) { // Space and enter
+						if ( [ 13, 32 ].indexOf( e.which ) !== -1 ) { // Space and enter
 							e.preventDefault();
 							return func();
 						}
@@ -646,13 +720,16 @@ window.sdh.main = function () {
 		 * @param {string} extraMsg
 		 */
 		var editFailed = function ( msgName, debug, extraMsg ) {
-			var message = mw.msg( msgName ) + extraMsg;
+			var message = mw.msg( msgName ) + ( extraMsg || '' );
 			mw.notify(
 				message,
 				{
 					autoHide: false
 				}
 			);
+			if ( resetInput ) {
+				resetInput();
+			}
 			if ( debug ) {
 				mw.log.warn( debug );
 			}
@@ -691,12 +768,15 @@ window.sdh.main = function () {
 					window.location.reload();
 				},
 				function () {
+					var errorInfo = arguments[ 1 ] &&
+						arguments[ 1 ].error &&
+						arguments[ 1 ].error.info;
 					editFailed(
 						'sdh-wd-edit-failed',
 						arguments,
-						arguments[ 1 ].error.info ? (
+						errorInfo ? (
 							mw.msg( 'sdh-wd-edit-failed-prefix' ) +
-							arguments[ 1 ].error.info
+							errorInfo
 						) : ''
 					);
 				}
@@ -738,7 +818,7 @@ window.sdh.main = function () {
 					summary: summary,
 					nocreate: true,
 					minor: options.MarkAsMinor,
-					tags: 'shortdesc helper'
+					tags: DBName === 'testwiki' ? undefined : 'shortdesc helper'
 				} ).then(
 					function () {
 						// Reload the page
@@ -763,7 +843,7 @@ window.sdh.main = function () {
 				var oldtext = output[ 0 ];
 				var descriptionFromText = output[ 1 ];
 				if ( descriptionFromText ) {
-					text = oldtext.replace( PATTERN, replacement );
+					text = window.sdh.utils.replaceShortdescInWikitext( oldtext, replacement );
 					makeEdit();
 					return true;
 				} else {
@@ -776,8 +856,8 @@ window.sdh.main = function () {
 				newDescription = '';
 			}
 
-			// Replace hyphens in dates with en dashes
-			newDescription = newDescription.replace( DATEPATTERN, DATEREPLACEMENT );
+			// Normalize dashes and invisible/non-breaking spaces
+			newDescription = window.sdh.utils.sanitizeDescription( newDescription );
 
 			// Make edits to Wikidata as appropiate
 			if (
@@ -943,11 +1023,30 @@ window.sdh.main = function () {
 					} );
 
 					/**
+					 * Re-enable editing controls after a failed save attempt.
+					 */
+					resetInput = function () {
+						descriptionInput
+							.setDisabled( false )
+							.popPending();
+						summaryInput
+							.setDisabled( false )
+							.popPending();
+						items.forEach( function ( item ) {
+							item.setDisabled( false );
+						} );
+						updateOnChange();
+					};
+
+					/**
 					 * This is bound to the save button.
 					 * Disables all the elements and calls the relevant function
-					 * responsible for saving the the entered short description.
+					 * responsible for saving the entered short description.
 					 */
 					saveInput = function () {
+						if ( saveButton.isDisabled() ) {
+							return;
+						}
 						var description = descriptionInput.getValue().trim();
 						var summary = summaryInput.getValue().trim();
 						descriptionInput
