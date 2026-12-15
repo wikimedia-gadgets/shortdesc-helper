@@ -1361,9 +1361,12 @@ window.sdh.main = function () {
 			descriptionFromText = shortdescInText( wikitextResult )[ 1 ];
 
 			/**
-			 * Determine if the description is none.
+			 * Determine if the description is none (unless overridden by a non-empty
+			 * local description from the API).
 			 */
-			isNone = descriptionFromText && descriptionFromText.toLowerCase() === 'none';
+			isNone = descriptionFromText &&
+				descriptionFromText.toLowerCase() === 'none' &&
+				!( isLocal && pageDescription );
 
 			// Show wikidata link at beginning if displaying non-local description.
 			if ( pageDescription && !isLocal ) {
