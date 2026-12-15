@@ -770,7 +770,7 @@ window.sdh.main = function () {
 					return false;
 				}
 			};
-			
+
 			// Fix manual entry of "none"
 			if ( newDescription.toLowerCase() === 'none' ) {
 				newDescription = '';
@@ -1036,7 +1036,7 @@ window.sdh.main = function () {
 				// Undo padding used to fix content jump
 				mw.util.addCSS( '.skin-vector.ns-0 #mw-content-subtitle::after {content: none;}' );
 				// Add the main div to the subtitle
-				mw.util.addSubtitle( $sdh[0] );
+				mw.util.addSubtitle( $sdh[ 0 ] );
 
 				mw.hook( 've.activationComplete' ).add( function () {
 					hideSDH();
@@ -1089,7 +1089,10 @@ window.sdh.main = function () {
 				.text( mw.msg( 'sdh-no-description' ) ),
 			missingDescription: $( '<span>' )
 				.addClass( 'sdh-missing-description' )
-				.html( mw.msg( 'sdh-missing-description', mw.msg( 'sdh-' + (isRedirect ? 'redirect' : 'article') + '-label' ) ) ),
+				.html( mw.msg(
+					'sdh-missing-description',
+					mw.msg( 'sdh-' + ( isRedirect ? 'redirect' : 'article' ) + '-label' )
+				) ),
 			pageDescription: $( '<span>' )
 				.addClass( 'mw-page-description ' )
 				.text( pageDescription + ( appendWDDescription ?
