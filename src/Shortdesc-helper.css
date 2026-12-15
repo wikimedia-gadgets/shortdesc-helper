@@ -75,9 +75,17 @@ html.skin-theme-clientpref-night .sdh-wikidata-description a {
 	align-items: center;
 }
 
+#sdh .oo-ui-actionFieldLayout-input,
+#sdh .oo-ui-actionFieldLayout-button {
+	max-width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
+}
+
 #sdh-descriptionbox {
 	margin-right: 0;
 	max-width: 100%;
+	box-sizing: border-box;
 }
 
 /* Styling for processing animation */
