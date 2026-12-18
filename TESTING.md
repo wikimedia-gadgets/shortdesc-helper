@@ -1,6 +1,8 @@
 # Testing Shortdesc helper (any wiki)
 
-Use this **before** the gadget is updated on-wiki. It loads the fixed script from your user page instead of the stock gadget. Works on enwiki, bnwiki, and other projects that use this gadget (local `{{Short description}}` and/or Wikidata-only).
+For day-to-day development, prefer the local `npm start` + `test.wikipedia.org` workflow in the [README](README.md). Use this **user-page** method when you need to try a build on a production wiki (enwiki, bnwiki, etc.) before the gadget is updated on-wiki.
+
+Works with local `{{Short description}}` and/or Wikidata-only setups.
 
 ## 1. Disable the stock gadget
 
