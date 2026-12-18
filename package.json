@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node scripts/dev-server.js",
     "deploy": "node scripts/deploy.js",
-    "lint": "eslint src/Shortdesc-helper.js",
+    "lint": "eslint .",
     "test": "node --test"
   },
   "repository": {
