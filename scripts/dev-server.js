@@ -44,6 +44,7 @@ const server = http.createServer( ( req, res ) => {
 		return;
 	}
 
+	// eslint-disable-next-line security/detect-non-literal-fs-filename -- path comes from a fixed list
 	fs.readFile( entry.file, 'utf8', ( err, content ) => {
 		if ( err ) {
 			res.writeHead( 500, { 'Content-Type': 'text/plain; charset=utf-8' } );

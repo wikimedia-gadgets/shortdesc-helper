@@ -26,8 +26,7 @@ const TARGETS = {
 };
 
 function fail( msg ) {
-	console.error( 'ERROR: ' + msg );
-	process.exit( 1 );
+	throw new Error( msg );
 }
 
 function readCredentials() {
@@ -134,6 +133,7 @@ async function main() {
 	if ( conf.dryRun ) {
 		for ( const [ localFile, wikiFile ] of Object.entries( TARGETS ) ) {
 			const fullPath = path.join( ROOT, localFile );
+			// eslint-disable-next-line security/detect-non-literal-fs-filename -- path comes from a fixed list
 			const size = fs.readFileSync( fullPath, 'utf8' ).length;
 			console.log( `[dry-run] Would deploy ${ localFile } (${ size } chars) -> ${ conf.base }${ wikiFile }` );
 		}
@@ -153,6 +153,7 @@ async function main() {
 
 	for ( const [ localFile, wikiFile ] of Object.entries( TARGETS ) ) {
 		const fullPath = path.join( ROOT, localFile );
+		// eslint-disable-next-line security/detect-non-literal-fs-filename -- path comes from a fixed list
 		const content = fs.readFileSync( fullPath, 'utf8' );
 		const title = conf.base + wikiFile;
 
@@ -177,5 +178,6 @@ async function main() {
 }
 
 main().catch( ( err ) => {
-	fail( err.message );
+	console.error( 'ERROR: ' + err.message );
+	process.exitCode = 1;
 } );

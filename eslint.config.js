@@ -65,20 +65,5 @@ module.exports = [
 			'prefer-arrow-callback': 'off',
 			'unicorn/prefer-includes': 'off'
 		}
-	},
-
-	// TODO: These rules are currently broken outside src/.
-	// Fix the code and remove these in a follow-up patch.
-	{
-		ignores: CLIENT_FILES,
-		rules: {
-			indent: 'off',
-			'no-console': 'off',
-			'n/no-process-exit': 'off',
-			'security/detect-non-literal-fs-filename': 'off',
-			'jsdoc/require-returns': 'off',
-			'jsdoc/require-param': 'off',
-			'no-underscore-dangle': 'off'
-		}
 	}
 ];

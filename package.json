@@ -1,24 +1,24 @@
 {
-  "name": "shortdesc-helper",
-  "version": "1.0.0",
-  "description": "Gadget on the English Wikipedia - see [Wikipedia:Shortdesc helper](https://en.wikipedia.org/wiki/Wikipedia:Shortdesc_helper)",
-  "main": "src/Shortdesc-helper.js",
-  "devDependencies": {
-    "eslint-config-wikimedia": "^0.33.1"
-  },
-  "scripts": {
-    "start": "node scripts/dev-server.js",
-    "deploy": "node scripts/deploy.js",
-    "lint": "eslint .",
-    "test": "node --test"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/wikimedia-gadgets/shortdesc-helper.git"
-  },
-  "author": "Galobtter",
-  "bugs": {
-    "url": "https://github.com/wikimedia-gadgets/shortdesc-helper/issues"
-  },
-  "homepage": "https://github.com/wikimedia-gadgets/shortdesc-helper#readme"
+	"name": "shortdesc-helper",
+	"version": "1.0.0",
+	"description": "Gadget on the English Wikipedia - see [Wikipedia:Shortdesc helper](https://en.wikipedia.org/wiki/Wikipedia:Shortdesc_helper)",
+	"main": "src/Shortdesc-helper.js",
+	"devDependencies": {
+		"eslint-config-wikimedia": "^0.33.1"
+	},
+	"scripts": {
+		"start": "node scripts/dev-server.js",
+		"deploy": "node scripts/deploy.js",
+		"lint": "eslint .",
+		"test": "node --test"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/wikimedia-gadgets/shortdesc-helper.git"
+	},
+	"author": "Galobtter",
+	"bugs": {
+		"url": "https://github.com/wikimedia-gadgets/shortdesc-helper/issues"
+	},
+	"homepage": "https://github.com/wikimedia-gadgets/shortdesc-helper#readme"
 }

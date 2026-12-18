@@ -12,6 +12,8 @@ const SOURCE = fs.readFileSync( path.join( ROOT, 'src', 'Shortdesc-helper.js' ),
 
 /**
  * Load Shortdesc-helper.js in a lightweight sandbox without auto-running main().
+ *
+ * @return {Object} The gadget's window.sdh object
  */
 function loadGadget() {
 	const messages = {};
@@ -36,6 +38,11 @@ function loadGadget() {
 /**
  * Minimal jQuery-like node wrapper for testing isShortdescInLead()
  * without requiring jsdom or external dependencies.
+ *
+ * @param {string} tag Tag name, e.g. 'div'
+ * @param {Object} [attrs] Attributes, e.g. { class: 'shortdescription' }
+ * @param {Object[]} [children] Child nodes made by makeNode()
+ * @return {Object} Node
  */
 function makeNode( tag, attrs, children ) {
 	return {
@@ -79,7 +86,7 @@ function wrap( nodes, parentChildren ) {
 	const arr = Array.isArray( nodes ) ? nodes : [ nodes ];
 	return {
 		length: arr.length,
-		_nodes: arr,
+		nodes: arr,
 		children( sel ) {
 			const res = [];
 			for ( const n of arr ) {
@@ -108,7 +115,7 @@ function wrap( nodes, parentChildren ) {
 			return wrap( collectDescendants( arr, sel, [] ) );
 		},
 		add( other ) {
-			return wrap( arr.concat( other._nodes || [] ) );
+			return wrap( arr.concat( other.nodes || [] ) );
 		}
 	};
 }
