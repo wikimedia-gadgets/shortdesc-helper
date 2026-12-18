@@ -20,8 +20,8 @@ Create (or edit) these pages and paste the **full** contents from this repo:
 
 | Local file | Wiki page |
 |------------|-----------|
-| `Shortdesc-helper.js` | `User:YOURNAME/Shortdesc-helper.js` |
-| `Shortdesc-helper.css` | `User:YOURNAME/Shortdesc-helper.css` |
+| `src/Shortdesc-helper.js` | `User:YOURNAME/Shortdesc-helper.js` |
+| `src/Shortdesc-helper.css` | `User:YOURNAME/Shortdesc-helper.css` |
 
 ## 3. Add this to `common.js`
 
