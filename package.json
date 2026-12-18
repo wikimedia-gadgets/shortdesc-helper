@@ -9,7 +9,7 @@
 	"scripts": {
 		"start": "node scripts/dev-server.js",
 		"deploy": "node scripts/deploy.js",
-		"lint": "eslint .",
+		"lint": "eslint . --max-warnings 0",
 		"test": "node --test"
 	},
 	"repository": {
