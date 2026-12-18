@@ -67,17 +67,6 @@ module.exports = [
 		}
 	},
 
-	// TODO: These rules are currently broken in src/.
-	// Fix the code and remove these in a follow-up patch.
-	{
-		files: CLIENT_FILES,
-		rules: {
-			'mediawiki/msg-doc': 'off',
-			'mediawiki/class-doc': 'off',
-			'mediawiki/no-unlabeled-buttonwidget': 'off'
-		}
-	},
-
 	// TODO: These rules are currently broken outside src/.
 	// Fix the code and remove these in a follow-up patch.
 	{

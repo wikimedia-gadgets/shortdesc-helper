@@ -623,6 +623,21 @@ window.sdh.main = function () {
 		 * @return {Object}
 		 */
 		var Clicky = function ( msgName, func ) {
+			// Messages that can be used here:
+			// * sdh-infoClicky-label
+			// * sdh-infoClicky-title
+			// * sdh-add-label
+			// * sdh-add-title
+			// * sdh-edit-label
+			// * sdh-edit-title
+			// * sdh-editimport-label
+			// * sdh-editimport-title
+			// * sdh-export-label
+			// * sdh-export-title
+			// * sdh-import-label
+			// * sdh-import-title
+			// * sdh-override-label
+			// * sdh-override-title
 			return $( '<span>' )
 				.addClass( 'sdh-clicky' )
 				.append( $( '<a>' )
@@ -687,6 +702,13 @@ window.sdh.main = function () {
 		 * @return {OO.ui.ButtonWidget}
 		 */
 		var OOuiClicky = function ( msgName, func, flags, icon ) {
+			// Messages that can be used here:
+			// * sdh-save-label
+			// * sdh-save-title
+			// * sdh-cancel-label
+			// * sdh-cancel-title
+			// * sdh-summary-label
+			// * sdh-summary-title
 			return new OO.ui.ButtonWidget( {
 				label: mw.msg( msgName + '-label' ),
 				icon: icon,
@@ -891,6 +913,18 @@ window.sdh.main = function () {
 			replacement = '{{Short description|' + prependDescription + newDescription + '}}';
 
 			// Link guideline if changing to none description
+			// Messages that can be used here:
+			// * sdh-summary-adding
+			// * sdh-summary-adding-none
+			// * sdh-summary-adding-custom
+			// * sdh-summary-adding-custom-none
+			// * sdh-summary-adding-local
+			// * sdh-summary-adding-local-none
+			// * sdh-summary-changing
+			// * sdh-summary-changing-none
+			// * sdh-summary-importing-wikidata
+			// TODO: possible bug? Importing a Wikidata description of "none" would use
+			// sdh-summary-importing-wikidata-none, which isn't defined.
 			summary = summary || mw.message(
 				summaryMsg + ( newDescription === 'none' ? '-none' : '' ),
 				quotify( pageDescription ),
@@ -979,6 +1013,8 @@ window.sdh.main = function () {
 					var settingsButton = new OO.ui.ButtonWidget( {
 						icon: 'settings',
 						framed: false,
+						label: mw.msg( 'sdh-settings-title' ),
+						invisibleLabel: true,
 						title: mw.msg( 'sdh-settings-title' ),
 						flags: [ 'safe' ],
 						classes: [ 'sdh-ooui-clicky' ]
@@ -1168,6 +1204,12 @@ window.sdh.main = function () {
 			$description.append( $processing );
 
 			for ( x = 0; x < 3; x++ ) {
+				// Classes that can be used here:
+				// * sdh-processing-dot-0
+				// * sdh-processing-dot-1
+				// * sdh-processing-dot-2
+				// TODO: possible bug? Shortdesc-helper.css styles sdh-processing-dot-1 to -3,
+				// so its sdh-processing-dot-3 rule is never used.
 				$processing.append(
 					$( '<div>' )
 						.addClass( [
@@ -1191,7 +1233,7 @@ window.sdh.main = function () {
 				.addClass( 'sdh-missing-description' )
 				.html( mw.msg(
 					'sdh-missing-description',
-					mw.msg( 'sdh-' + ( isRedirect ? 'redirect' : 'article' ) + '-label' )
+					mw.msg( isRedirect ? 'sdh-redirect-label' : 'sdh-article-label' )
 				) ),
 			pageDescription: $( '<span>' )
 				.addClass( 'mw-page-description ' )
