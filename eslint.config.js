@@ -43,13 +43,18 @@ module.exports = [
 		}
 	},
 
-	...scope( wikimedia( 'client', 'jquery' ), { files: CLIENT_FILES } ),
+	...scope( wikimedia( 'client', 'jquery', 'mediawiki' ), { files: CLIENT_FILES } ),
 	{
 		files: CLIENT_FILES,
 		languageOptions: {
+			// The gadget is a plain script, not a ResourceLoader package module,
+			// so undo the CommonJS settings from the "mediawiki" config.
+			// (It already provides the mw and OO globals.)
+			sourceType: 'script',
 			globals: {
-				mw: 'readonly',
-				OO: 'readonly',
+				require: 'off',
+				module: 'off',
+				exports: 'off',
 				Clicky: 'readonly',
 				InfoClickyPopup: 'readonly'
 			}
@@ -59,6 +64,17 @@ module.exports = [
 			'no-var': 'off',
 			'prefer-arrow-callback': 'off',
 			'unicorn/prefer-includes': 'off'
+		}
+	},
+
+	// TODO: These rules are currently broken in src/.
+	// Fix the code and remove these in a follow-up patch.
+	{
+		files: CLIENT_FILES,
+		rules: {
+			'mediawiki/msg-doc': 'off',
+			'mediawiki/class-doc': 'off',
+			'mediawiki/no-unlabeled-buttonwidget': 'off'
 		}
 	},
 
