@@ -10,15 +10,15 @@ const ROOT = path.resolve( __dirname, '..' );
 
 const SERVED_FILES = {
 	'/Shortdesc-helper.js': {
-		file: path.join( ROOT, 'Shortdesc-helper.js' ),
+		file: path.join( ROOT, 'src', 'Shortdesc-helper.js' ),
 		type: 'application/javascript; charset=utf-8'
 	},
 	'/Shortdesc-helper.css': {
-		file: path.join( ROOT, 'Shortdesc-helper.css' ),
+		file: path.join( ROOT, 'src', 'Shortdesc-helper.css' ),
 		type: 'text/css; charset=utf-8'
 	},
 	'/Shortdesc-helper-pagestyles-vector.css': {
-		file: path.join( ROOT, 'Shortdesc-helper-pagestyles-vector.css' ),
+		file: path.join( ROOT, 'src', 'Shortdesc-helper-pagestyles-vector.css' ),
 		type: 'text/css; charset=utf-8'
 	}
 };

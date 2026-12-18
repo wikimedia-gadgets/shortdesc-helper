@@ -10,7 +10,7 @@ Gadget on the English Wikipedia (and usable on other Wikimedia wikis via Wikidat
    ```bash
    npm start
    ```
-   This serves `Shortdesc-helper.js` and `Shortdesc-helper.css` at `http://localhost:5500` with caching disabled.
+   This serves `src/Shortdesc-helper.js` and `src/Shortdesc-helper.css` at `http://localhost:5500` with caching disabled.
 
 2. On `test.wikipedia.org`, disable the on-wiki **Shortdesc helper** gadget in Preferences, and add the following **once** to your `Special:MyPage/common.js`:
    ```js

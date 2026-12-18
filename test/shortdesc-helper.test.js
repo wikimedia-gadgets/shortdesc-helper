@@ -8,7 +8,7 @@ const vm = require( 'node:vm' );
 const { execFileSync } = require( 'node:child_process' );
 
 const ROOT = path.resolve( __dirname, '..' );
-const SOURCE = fs.readFileSync( path.join( ROOT, 'Shortdesc-helper.js' ), 'utf8' );
+const SOURCE = fs.readFileSync( path.join( ROOT, 'src', 'Shortdesc-helper.js' ), 'utf8' );
 
 /**
  * Load Shortdesc-helper.js in a lightweight sandbox without auto-running main().

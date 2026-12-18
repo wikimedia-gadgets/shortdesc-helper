@@ -20,9 +20,9 @@ const ROOT = path.resolve( __dirname, '..' );
 const USER_AGENT = 'shortdesc-helper-deploy/1.0 (https://github.com/wikimedia-gadgets/shortdesc-helper)';
 
 const TARGETS = {
-	'Shortdesc-helper.js': 'Shortdesc-helper.js',
-	'Shortdesc-helper.css': 'Shortdesc-helper.css',
-	'Shortdesc-helper-pagestyles-vector.css': 'Shortdesc-helper-pagestyles-vector.css'
+	'src/Shortdesc-helper.js': 'Shortdesc-helper.js',
+	'src/Shortdesc-helper.css': 'Shortdesc-helper.css',
+	'src/Shortdesc-helper-pagestyles-vector.css': 'Shortdesc-helper-pagestyles-vector.css'
 };
 
 function fail( msg ) {
