@@ -2,6 +2,8 @@
 
 Gadget on the English Wikipedia (and usable on other Wikimedia wikis via Wikidata) for viewing, adding, editing, and importing short descriptions. See [Wikipedia:Shortdesc helper](https://en.wikipedia.org/wiki/Wikipedia:Shortdesc_helper). Uses [libSettings](https://github.com/wikimedia-gadgets/libSettings) for settings.
 
+See [TESTING.md](TESTING.md) for how to try changes from a user page before the on-wiki gadget is updated.
+
 ![](https://raw.githubusercontent.com/wikimedia-gadgets/shortdesc-helper/master/Shortdesc_helper_editing_screenshot.png)
 
 ## Local development & QA on `test.wikipedia.org`
