@@ -849,7 +849,7 @@ window.sdh.main = function () {
 		/**
 		 * Log unrecognized / unexpected API warnings (e.g. parameter "_").
 		 *
-		 * @param {Object|null} response
+		 * @param {Object|null} apiResponse
 		 */
 		var logApiWarnings = function ( apiResponse ) {
 			if ( apiResponse && apiResponse.warnings ) {
@@ -1077,7 +1077,13 @@ window.sdh.main = function () {
 		/**
 		 * Extract captcha payload from an Action API response or rejection result.
 		 * Matches Wikidata's real shape:
-		 * { error: { code: 'failed-save', captcha: { type: 'hcaptcha', error: 'missing-token', key: '...' }, messages: [...] } }
+		 * {
+		 *   error: {
+		 *     code: 'failed-save',
+		 *     captcha: { type: 'hcaptcha', error: 'missing-token', key: '...' },
+		 *     messages: [...]
+		 *   }
+		 * }
 		 *
 		 * @param {Object|null} apiResponse
 		 * @return {Object|null}
@@ -1197,6 +1203,18 @@ window.sdh.main = function () {
 		};
 
 		/**
+		 * Get the CAPTCHA fields from the current widget, and mark its token as used.
+		 *
+		 * @return {jQuery.Promise<Object>}
+		 */
+		var takeCaptchaData = function () {
+			return $.when( captchaWidget.getCaptchaDataForSubmission() ).then( function ( data ) {
+				captchaTokenUsed = true;
+				return data || {};
+			} );
+		};
+
+		/**
 		 * Prepare captcha fields for the next API submission.
 		 *
 		 * @return {jQuery.Promise<Object>}
@@ -1209,16 +1227,10 @@ window.sdh.main = function () {
 				if ( captchaTokenUsed ) {
 					return $.when( captchaWidget.updateForFailure() ).then( function () {
 						captchaTokenUsed = false;
-						return $.when( captchaWidget.getCaptchaDataForSubmission() ).then( function ( data ) {
-							captchaTokenUsed = true;
-							return data || {};
-						} );
+						return takeCaptchaData();
 					} );
 				}
-				return $.when( captchaWidget.getCaptchaDataForSubmission() ).then( function ( data ) {
-					captchaTokenUsed = true;
-					return data || {};
-				} );
+				return takeCaptchaData();
 			}
 
 			return mw.loader.using( 'ext.confirmEdit.CaptchaWidget' ).then( function () {
@@ -1228,10 +1240,7 @@ window.sdh.main = function () {
 					return {};
 				}
 				return ensureCaptchaWidget( { type: needed } ).then( function () {
-					return $.when( captchaWidget.getCaptchaDataForSubmission() ).then( function ( data ) {
-						captchaTokenUsed = true;
-						return data || {};
-					} );
+					return takeCaptchaData();
 				} );
 			} ).then( null, function () {
 				return {};
@@ -1514,16 +1523,10 @@ window.sdh.main = function () {
 			if ( captchaTokenUsed ) {
 				return $.when( captchaWidget.updateForFailure() ).then( function () {
 					captchaTokenUsed = false;
-					return $.when( captchaWidget.getCaptchaDataForSubmission() ).then( function ( data ) {
-						captchaTokenUsed = true;
-						return data || {};
-					} );
+					return takeCaptchaData();
 				} );
 			}
-			return $.when( captchaWidget.getCaptchaDataForSubmission() ).then( function ( data ) {
-				captchaTokenUsed = true;
-				return data || {};
-			} );
+			return takeCaptchaData();
 		};
 
 		/**
@@ -2066,7 +2069,8 @@ window.sdh.main = function () {
 					// Wikidata-only saves wait for Wikidata's own challenge (keys differ).
 					if ( !onlyEditWikidata ) {
 						mw.loader.using( 'ext.confirmEdit.CaptchaWidget' ).then( function () {
-							var needed = mw.libs.confirmEdit.CaptchaWidget.static.captchaNeededForEdit();
+							var CaptchaWidget = mw.libs.confirmEdit.CaptchaWidget;
+							var needed = CaptchaWidget.static.captchaNeededForEdit();
 							if ( !needed ) {
 								return;
 							}
