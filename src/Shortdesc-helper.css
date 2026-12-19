@@ -106,10 +106,6 @@ html.skin-theme-clientpref-night .sdh-wikidata-description a {
 	animation-delay: 400ms;
 }
 
-.sdh-processing-dot-3 {
-	animation-delay: 600ms;
-}
-
 /* Styling for character counter based on length */
 .sdh-too-long {
 	color: var( --color-warning, #886425 );

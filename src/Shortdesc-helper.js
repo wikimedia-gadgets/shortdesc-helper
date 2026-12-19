@@ -684,7 +684,7 @@ window.sdh.main = function () {
 							infoPopup.toggle( true );
 						} );
 					} else {
-						infoPopup.toggle( false );
+						infoPopup.toggle();
 					}
 				}
 			);
@@ -750,6 +750,7 @@ window.sdh.main = function () {
 					autoHide: false
 				}
 			);
+			$description.children( '.sdh-processing' ).remove();
 			if ( resetInput ) {
 				resetInput();
 			}
@@ -827,11 +828,13 @@ window.sdh.main = function () {
 			};
 
 			/**
-			 * Appends, prepends, or replaces the wikitext.
+			 * Appends, prepends, or replaces the wikitext
 			 * depending on which of text, prependText, and appendText exists.
+			 *
+			 * @return {Promise}
 			 */
 			var makeEdit = function () {
-				API.postWithEditToken( {
+				return API.postWithEditToken( {
 					action: 'edit',
 					section: section,
 					text: text,
@@ -842,36 +845,7 @@ window.sdh.main = function () {
 					nocreate: true,
 					minor: options.MarkAsMinor,
 					tags: DBName === 'testwiki' ? undefined : 'shortdesc helper'
-				} ).then(
-					function () {
-						// Reload the page
-						window.location.reload();
-					},
-					function () {
-						editFailed( 'sdh-edit-failed', arguments );
-					}
-				);
-			};
-
-			/**
-			 * Replaces the current local short description with the new one.
-			 * If the short description doesn't exist in the text, return false.
-			 *
-			 * @param {string} wikitextResult Result of getText()
-			 * @return {boolean} Whether there was a description in the wikitext
-			 * and so whether makeEdit could be called.
-			 */
-			var replaceAndEdit = function ( wikitextResult ) {
-				var output = shortdescInText( wikitextResult );
-				var oldtext = output[ 0 ];
-				var descriptionFromText = output[ 1 ];
-				if ( descriptionFromText ) {
-					text = window.sdh.utils.replaceShortdescInWikitext( oldtext, replacement );
-					makeEdit();
-					return true;
-				} else {
-					return false;
-				}
+				} );
 			};
 
 			// Fix manual entry of "none"
@@ -933,17 +907,24 @@ window.sdh.main = function () {
 
 			/**
 			 * change = true means there was a previous short description in the wikitext
-			 * that needs to be replaced.
+			 * that needs to be replaced. Chain fetch + edit into a single promise so
+			 * both steps share one success and failure handler.
 			 */
+			var editPromise;
 			if ( change ) {
 				/**
 				 * Get the wikitext again right before making the edit
 				 * to avoid issues with edit conflicts, and make the edit.
 				 */
-				getText().then( function ( result ) {
-					if ( !replaceAndEdit( result ) ) {
-						editFailed( 'sdh-edit-failed-no-template' );
+				editPromise = getText().then( function ( result ) {
+					var output = shortdescInText( result );
+					var oldtext = output[ 0 ];
+					var descriptionFromText = output[ 1 ];
+					if ( !descriptionFromText ) {
+						return $.Deferred().reject( 'no-template' ).promise();
 					}
+					text = window.sdh.utils.replaceShortdescInWikitext( oldtext, replacement );
+					return makeEdit();
 				} );
 			} else {
 				if ( isRedirect ) {
@@ -951,8 +932,22 @@ window.sdh.main = function () {
 				} else {
 					prependText = replacement + '\n';
 				}
-				makeEdit();
+				editPromise = makeEdit();
 			}
+
+			editPromise.then(
+				function () {
+					// Reload the page
+					window.location.reload();
+				},
+				function ( code ) {
+					if ( code === 'no-template' ) {
+						editFailed( 'sdh-edit-failed-no-template' );
+					} else {
+						editFailed( 'sdh-edit-failed', arguments );
+					}
+				}
+			);
 		};
 
 		/**
@@ -1208,8 +1203,6 @@ window.sdh.main = function () {
 				// * sdh-processing-dot-0
 				// * sdh-processing-dot-1
 				// * sdh-processing-dot-2
-				// TODO: possible bug? Shortdesc-helper.css styles sdh-processing-dot-1 to -3,
-				// so its sdh-processing-dot-3 rule is never used.
 				$processing.append(
 					$( '<div>' )
 						.addClass( [
