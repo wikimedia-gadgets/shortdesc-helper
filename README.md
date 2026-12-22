@@ -48,6 +48,8 @@ Create `scripts/credentials.json` (git-ignored) with an OAuth 2 access token:
 }
 ```
 
+Or set the API_URL and ACCESS_TOKEN environment variables.
+
 Then run:
 
 ```bash
