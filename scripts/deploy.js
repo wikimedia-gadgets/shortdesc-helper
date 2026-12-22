@@ -4,8 +4,8 @@
 /**
  * Deploy Shortdesc helper gadget files to a Wikimedia wiki.
  *
- * Compatible with https://gadget-deploy.toolforge.org/ (reads scripts/credentials.json
- * with { "site": "...", "accessToken": "..." } and runs non-interactively via `npm run deploy`).
+ * Compatible with https://gadget-deploy.toolforge.org/ (reads API_URL and ACCESS_TOKEN
+ * environment variables and runs non-interactively via `npm run deploy`).
  *
  * Also supports CLI flags for local use:
  *   node scripts/deploy.js --site testwiki --accessToken <token>
@@ -29,7 +29,7 @@ function fail( msg ) {
 	throw new Error( msg );
 }
 
-function readCredentials() {
+function readCredentialsFromFile() {
 	const credPath = path.join( __dirname, 'credentials.json' );
 	if ( !fs.existsSync( credPath ) ) {
 		return {};
@@ -39,6 +39,17 @@ function readCredentials() {
 	} catch ( err ) {
 		fail( 'Failed to parse scripts/credentials.json: ' + err.message );
 	}
+}
+
+function readCredentialsFromEnv() {
+	const creds = {};
+	if ( process.env.API_URL ) {
+		creds.site = process.env.API_URL;
+	}
+	if ( process.env.ACCESS_TOKEN ) {
+		creds.accessToken = process.env.ACCESS_TOKEN;
+	}
+	return creds;
 }
 
 function parseArgs( argv ) {
@@ -111,17 +122,18 @@ async function apiRequest( apiUrl, accessToken, params, isPost ) {
 async function main() {
 	const conf = Object.assign(
 		{ base: 'MediaWiki:Gadget-' },
-		readCredentials(),
+		readCredentialsFromFile(),
+		readCredentialsFromEnv(),
 		parseArgs( process.argv.slice( 2 ) )
 	);
 
 	const apiUrl = resolveApiUrl( conf.site );
 	if ( !apiUrl ) {
-		fail( 'Missing or invalid site. Pass --site enwiki|testwiki|<api.php URL> or set "site" in scripts/credentials.json.' );
+		fail( 'Missing or invalid site. Set API_URL, pass --site enwiki|testwiki|<api.php URL> or set "site" in scripts/credentials.json.' );
 	}
 
 	if ( !conf.dryRun && !conf.accessToken ) {
-		fail( 'Missing OAuth2 accessToken. Pass --accessToken or set "accessToken" in scripts/credentials.json.' );
+		fail( 'Missing OAuth2 accessToken. Set ACCESS_TOKEN, pass --accessToken or set "accessToken" in scripts/credentials.json.' );
 	}
 
 	const { branch, sha } = getGitInfo();
